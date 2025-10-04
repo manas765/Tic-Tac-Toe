@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+
+body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #efefbb, #d4d3dd 90%);
+  min-height: 100vh;
+}
+
+h1 {
+  letter-spacing: 3px;
+  color: #163d8b;
+  margin-top: 50px;
+  font-size: 2.5em;
+  text-shadow: 1px 2px 10px rgba(112,112,112,0.08);
+}
+
+#game-board {
+  background: rgba(255,255,255,0.97);
+  box-shadow: 0 8px 32px 0 rgba(31,38,135,0.15);
+  border-radius: 30px;
+  padding: 32px 30px 16px 30px;
+  display: inline-block;
+  margin-top: 30px;
+  transition: box-shadow 0.3s;
+}
+
+.row {
+  display: flex;
+}
+
+.cell {
+  width: 84px;
+  height: 84px;
+  border: 3px solid #b7b7b7;
+  margin: 8px;
+  border-radius: 20px;
+  background: rgba(245,246,252,0.65);
+  font-size: 2.8em;
+  color: #511694;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px 0 rgba(112,112,112,0.04);
+  cursor: pointer;
+  transition: background 0.22s, box-shadow 0.22s, color 0.15s;
+  user-select: none;
+}
+
+.cell:hover {
+  background: #e0d7f7;
+  box-shadow: 0 4px 18px 0 rgba(112,112,112,0.10);
+}
+
+.cell.x {
+  color: #26c6da;
+  animation: popIn 0.23s linear;
+}
+.cell.o {
+  color: #7e30e1;
+  animation: popIn 0.23s linear;
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0.6);}
+  85%  { transform: scale(1.07);}
+  100% { transform: scale(1);}
+}
+
+.cell.win {
+  background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+  color: #fff !important;
+  border-color: #fabd5f;
+  box-shadow: 0 4px 30px 0 rgba(253, 160, 133, 0.25);
+  animation: winnerGlow 0.9s alternate infinite;
+}
+
+@keyframes winnerGlow {
+    0% { box-shadow: 0 0 12px #fda085;}
+    100% { box-shadow: 0 0 32px #fabd5f;}
+}
+
+#status {
+  margin-top: 1.4em;
+  font-size: 1.22em;
+  min-height: 2em;
+  color: #3d3366;
+  letter-spacing: 1px;
+}
+
+#reset {
+  background: linear-gradient(90deg, #7f53ac 30%, #647dee 100%);
+  border: none;
+  color: white;
+  padding: 0.75em 2.2em;
+  margin-top: 16px;
+  border-radius: 30px;
+  font-size: 1.1em;
+  font-family: inherit;
+  box-shadow: 0 3px 14px 0 rgba(76,81,255,0.17);
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.22s;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#reset:hover {
+  background: linear-gradient(90deg, #a8ff78 0%, #78ffd6 100%);
+  color: #d4be31;
+  box-shadow: 0 6px 20px 0 rgba(76,81,255,0.18);
+}
